@@ -1,0 +1,119 @@
+html, body {
+  margin: 0;
+}
+
+/* body {
+  background-color: #0b1d3a; /* fallback 
+  background-image: linear-gradient(to top, #ffb44b 0%, #2c3e50 45%, #061937 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+} */
+.scene {
+  position: relative; width: 100vw; height: 100vh;
+  background: linear-gradient(
+  180deg,
+  #050826 0%,
+  #0b1c3d 25%,
+  #16264a 45%,
+  #2a3856 60%,
+  #6a4b5a 72%,
+  #d9745f 88%,
+  #b56ad9 100%
+);
+  overflow: hidden;
+}
+.stars {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    -webkit-animation: rotation 360s infinite linear;
+            animation: rotation 360s infinite linear;
+}
+.stars:after, .stars:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQAQMAAAC6caSPAAAABlBMVEVHcEz///+flKJDAAAAAXRSTlMAQObYZgAAAIVJREFUeAHt2SEOwkAQhtFJKuqKRRGOgKzgUMgKRI/G0ZDoacNkN/ue/zJ+/ugBcI+01/EEAGBc04FkP58AVFoi7VaSLAEAAPB/j0hbK678AADMkXbZG03mGA0AAKsP3JgAAGDa88knsuZ8Mp1M6gEAPFtNrtEjtkh7lyRb3/PAWpS0BPgC0PMMdOEjXqoAAAAASUVORK5CYII=");
+}
+  .stars:after {
+    background-size: 140px;
+    opacity: 0.4;
+  }
+  .stars:before {
+    background-size: 250px;
+    opacity: 0.6;
+  }
+  @keyframes rotation {
+    0% {
+      transform: rotate(0);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+.city-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  z-index: 3;
+  background: #05070f;
+
+  clip-path: polygon(
+    0% 100%,
+    0% 72%, 5% 72%, 5% 58%, 9% 58%, 9% 78%,
+    13% 78%, 13% 46%, 17% 26%, 17% 82%,
+    22% 82%, 22% 52%, 27% 52%, 27% 70%,
+    32% 70%, 32% 42%, 36% 42%, 36% 80%,
+    40% 80%,
+
+    40% 35%, 42% 30%, 44% 35%,
+    46% 35%, 46% 75%, 50% 75%, 50% 50%,
+    54% 50%, 54% 82%, 60% 82%,
+
+    60% 40%, 62% 28%, 64% 40%,
+    66% 40%, 66% 68%, 70% 68%, 70% 76%,
+    75% 76%, 75% 48%, 80% 48%, 80% 70%,
+    85% 70%, 85% 45%, 90% 45%, 90% 80%,
+    96% 80%, 96% 60%, 100% 60%, 100% 100%
+  );
+
+  box-shadow: 0 -15px 30px rgba(0,0,0,0.7);
+}
+
+#shootingCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;      /* stars(1) and city(3) madhya */
+  pointer-events: none;
+}
+#countdown {
+  position: absolute;
+  inset: 0;
+  top: 40vh;
+  display: flex;
+  justify-content: center;
+
+  font-size: clamp(4rem, 20vw, 8rem);
+  font-weight: 700;
+  color: #ffffff;
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.8),
+    0 0 40px rgba(255,200,150,0.6);
+
+  z-index: 4; /* above stars & city */
+  pointer-events: none;
+}
+
